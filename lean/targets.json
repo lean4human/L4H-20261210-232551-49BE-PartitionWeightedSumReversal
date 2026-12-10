@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-232551-49BE-PartitionWeightedSumReversal",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $y=(y_1,\\ldots,y_k)$ be an integer partition of $n$, written in weakly decreasing order. Let $W$ denote the one-based weighted sum. Prove that reversing the order of the parts preserves divisibility of the weighted sum by $n$.\n\n$$n\\mid W(y_1,\\ldots,y_k)\\quad\\Longleftrightarrow\\quad n\\mid W(y_k,\\ldots,y_1).$$",
+          "title": "Reversal and the weighted sum of an integer partition",
+          "value": "The conjecture identifies a divisibility property of integer partitions that is invariant under reversal of the parts."
+        },
+        "zh": {
+          "statement": "设 $y=(y_1,\\ldots,y_k)$ 是 $n$ 的一个整数分拆，各部分按非增顺序排列。用 $W$ 表示位置从一开始编号的加权和。证明将各部分逆序排列后，加权和能否被 $n$ 整除保持不变。\n\n$$n\\mid W(y_1,\\ldots,y_k)\\quad\\Longleftrightarrow\\quad n\\mid W(y_k,\\ldots,y_1).$$",
+          "title": "整数分拆逆序前后的加权和整除性",
+          "value": "该猜想指出，按位置加权后能否被分拆总和整除，在各部分的次序反转后保持不变。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gus Wiseman"
+        ],
+        "locator": "OEIS A362559, COMMENTS, the conjecture on reversal. The preceding weighted-sum definition fixes the indexing. / OEIS A362559，COMMENTS 栏的逆序猜想，前面的加权和定义给出编号约定。",
+        "path": "README.md",
+        "prior_credit": "Gus Wiseman posed the conjecture in 2023. The fixed Trureturing formalization proves both implications. / Gus Wiseman 于 2023 年提出猜想。Trureturing 的固定版本给出了双向蕴含的形式化证明。",
+        "revision": "867bcb6a353a58205c5b7e07247fb44233967963",
+        "sha256": "2f5929c0b55b7a92213f5a852df7ddb134a1c96bf4c296d23584b0b19914c5b5"
+      },
+      "state": "preparing",
+      "target_digest": "b3aa66e0a8dea7ca26a42c32c9c313291dfa446d5107c65417423be6c2e87061"
+    }
+  }
 }
