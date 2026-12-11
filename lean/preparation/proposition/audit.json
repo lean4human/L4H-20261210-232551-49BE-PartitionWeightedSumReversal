@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive totals give the range of the OEIS counting sequence. The zero total has only the empty partition in the formal natural-number convention.",
+      "clause": "universal-partition",
+      "conclusion": "Every list satisfying the partition predicate must satisfy the same reversal equivalence. The source makes a claim about each partition individually.",
+      "definitions": "The variable y represents a finite list of natural parts and retains their original order. Its length supplies the number of parts in the displayed sequence.",
+      "dependencies": "The target uses the natural numbers, finite lists and the explicit partition predicate. The source counting sequence supplies context and imposes no further restriction.",
+      "hypotheses": "The implication restricts the universally quantified lists to partitions, with weak decrease, positive entries and the specified total checked by the partition predicate.",
+      "nonvacuity": "For each positive total the singleton list containing that total is a valid partition. The source gives the four-part partition of nine as a further instance.",
+      "quantifiers": "The indefinite article in the source conjecture is generic. Lean quantifies over every natural total and every ordered list that represents a partition of that total.",
+      "scope_and_credit": "The complete partition-level claim is the conjecture in Gus Wiseman’s OEIS entry. The later Trureturing result gives a formal proof for that same universal scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty list, the ordering and positivity predicates hold vacuously and the sum is zero. For a singleton, the ordering condition is automatic.",
+      "clause": "partition-hypotheses",
+      "conclusion": "The partition requirements apply to the input list. The list obtained by reversing it is then used in the right-hand weighted sum in the order produced by reversal.",
+      "definitions": "Pairwise greater than or equal to means each earlier part is at least each later part. This expresses weak decreasing order and permits equal parts.",
+      "dependencies": "Mathlib supplies the list pairwise relation, and natural-number order and list sum provide the component conditions used in the explicit local definition.",
+      "hypotheses": "Each member is strictly positive and the list sum equals the quantified total. Together with the ordering, these conditions express the source’s integer partitions.",
+      "nonvacuity": "The ordered list of parts four, two, two and one satisfies every requirement for total nine, including the repeated part permitted by weak decrease.",
+      "quantifiers": "The partition predicate is evaluated on the same total and the same list as the theorem quantifies over. Its positivity test ranges over every list member.",
+      "scope_and_credit": "These are the ordinary partition conditions used in Wiseman’s entry and witnessed by its example. The proof retains them in the statement even though only the total equality is used.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list has weight zero. A singleton has its part as weight, and a nonempty tail has every coefficient increased by exactly one.",
+      "clause": "one-based-weight",
+      "conclusion": "The recursive value equals the source’s sum of each part times its one-based position. This value is the right-hand operand of each divisibility assertion.",
+      "definitions": "The head contributes once. The recursive tail sum starts the tail at weight one, and adding its ordinary sum increases each tail weight by one, yielding the one-based coefficients.",
+      "dependencies": "The recursion uses list constructors, natural-number addition and the ordinary list sum. The source also describes the same quantity using partial sums of the reverse.",
+      "hypotheses": "The weighted-sum function accepts any list of natural numbers. Its use on the reversed list therefore continues to make sense if its order is increasing.",
+      "nonvacuity": "The source example’s parts four, two, two and one yield weighted sum eighteen. The example distinguishes the one-based weighted value from the ordinary total nine.",
+      "quantifiers": "The weighted sum is defined for every finite natural-number list. The theorem instantiates this definition both for a partition and for its reversed list.",
+      "scope_and_credit": "The one-based indexing is explicit in the comment immediately before Wiseman’s conjecture. The Lean recursion gives the same operation on the lists in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reversal fixes singletons and the empty list. In both cases the two sides are identical, including ordinary natural-number divisibility of zero by zero.",
+      "clause": "reversal-equivalence",
+      "conclusion": "Lean’s biconditional states both directions with the total as divisor and the weighted sum as dividend, matching the word iff in the source.",
+      "definitions": "List reversal puts the last entry first and the first last. The right-hand weight uses positions in that reversed order and the same one-based rule.",
+      "dependencies": "The target uses natural-number divisibility, list reversal, the local weighted-sum function and the partition predicate. These operators suffice to state both directions.",
+      "hypotheses": "One partition premise governs both divisibility assertions. The divisor on each side is the original total and remains the total of the reversed list.",
+      "nonvacuity": "For the source partition of nine the two weighted values are eighteen and twenty-seven. Both meet the divisibility test, even though their values differ.",
+      "quantifiers": "Both sides use the same universally quantified total and partition. The right side evaluates the fixed reverse of that list, with no additional witness or choice of order.",
+      "scope_and_credit": "Wiseman’s conjecture asserts the complete biconditional. Trureturing’s fixed Theorem 1.4 and its Lean result prove both directions for this same partition scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The OEIS sequence starts at one. Its conjectural sentence gives no explicit lower bound, and the frozen text states the formal empty-list extension explicitly.",
+      "clause": "empty-partition",
+      "conclusion": "The boundary instance has zero dividing zero on each side. The usual witness definition of natural-number divisibility makes both sides true.",
+      "definitions": "The ordinary sum and the weighted sum of the empty list are zero. Reversing the empty list returns the same list.",
+      "dependencies": "The boundary follows from the empty cases of list sum, reversal and the local weighted recursion, plus the multiplication-witness meaning of natural-number divisibility.",
+      "hypotheses": "Strict positivity of any present part makes a zero total impossible for a nonempty partition. For the empty list, the two per-part conditions are vacuous.",
+      "nonvacuity": "The empty list actually satisfies the partition predicate at zero, so this case is a satisfied instance of the biconditional and is not a vacuous implication.",
+      "quantifiers": "The natural total in the frozen theorem includes zero and the universally quantified list can be empty. The partition implication still applies at that total.",
+      "scope_and_credit": "The empty case is an explicit formal convention accompanying the positive-total OEIS setting. The fixed Trureturing theorem uses the same all-natural-total quantifier.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a0fa401abf0445986e4f078112b0f911a0f70d1ab5807604f5a68b1d44c414ef",
+  "repository": "lean4human/L4H-20261210-232551-49BE-PartitionWeightedSumReversal",
+  "reviewer_operation": "site-review-3PbqEsBf_yLh_BME98Qeg4Y7-FLLy2RZPJB79CQcbHk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The captured OEIS entry A362559 gives the one-based weighted-sum definition immediately before the reversal conjecture, and its author line credits Gus Wiseman. The conjecture asks a single biconditional for each partition. The five anchored clauses cover its universal partition scope, the positive weakly decreasing parts and their total, the weighting rule, both directions of the same divisibility test under reversal, and the explicit empty case of the natural-number formulation. The accompanying counting descriptions and later generating function are stated as facts. The fixed Trureturing Theorem 1.4 is the complete later proof of the source conjecture.",
+  "source_digest": "2f5929c0b55b7a92213f5a852df7ddb134a1c96bf4c296d23584b0b19914c5b5",
+  "target_id": "proposition"
+}

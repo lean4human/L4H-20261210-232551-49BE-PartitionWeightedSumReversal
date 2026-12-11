@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $y=(y_1,\\ldots,y_k)$ be an integer partition of $n$, written in weakly decreasing order.",
+      "id": "universal-partition",
+      "lean_fragment": "  ∀ n : Nat, ∀ y : List Nat, IsPartitionForWeightedSumReversal n y →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parts are positive integers in weakly decreasing order, so $y_1\\ge\\cdots\\ge y_k>0$ for a nonempty list, and $\\sum_{i=1}^{k}y_i=n$.",
+      "id": "partition-hypotheses",
+      "lean_fragment": "def IsPartitionForWeightedSumReversal (n : Nat) (y : List Nat) : Prop :=\n  y.Pairwise (· ≥ ·) ∧ (∀ x ∈ y, 0 < x) ∧ y.sum = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$W(y_1,\\ldots,y_k)=\\sum_{i=1}^{k} i\\,y_i.$$",
+      "id": "one-based-weight",
+      "lean_fragment": "def partitionReversalWeightedSum : List Nat → Nat\n  | [] => 0\n  | x :: t => x + partitionReversalWeightedSum t + t.sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$n\\mid W(y_1,\\ldots,y_k)\\quad\\Longleftrightarrow\\quad n\\mid W(y_k,\\ldots,y_1).$$",
+      "id": "reversal-equivalence",
+      "lean_fragment": "(n ∣ partitionReversalWeightedSum y ↔ n ∣ partitionReversalWeightedSum y.reverse)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reversed list is used in its given order to compute its weighted sum. The natural-number formulation includes the empty partition of $0$, with empty sums equal to $0$ and $0\\mid 0$ interpreted as divisibility.",
+      "id": "empty-partition",
+      "lean_fragment": "  ∀ n : Nat, ∀ y : List Nat, IsPartitionForWeightedSumReversal n y →\n    (n ∣ partitionReversalWeightedSum y ↔ n ∣ partitionReversalWeightedSum y.reverse)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-867bcb6a353a58205c5b7e07247fb44233967963",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the full equivalence for every integer partition, spells out the one-based weighted sum, and documents the empty partition at total zero.",
+      "credit": "Gus Wiseman proposed the conjecture in OEIS entry A362559 in 2023. The Trureturing Blueprint and the fixed accompanying Lean declaration give a complete proof in both directions.",
+      "motivation": "Wiseman’s sequence counts partitions whose one-based weighted sum is divisible by their total. Reversing the parts changes the weights, so his conjecture asks whether the divisibility test survives that change.",
+      "statement": "Let $y=(y_1,\\ldots,y_k)$ be an integer partition of $n$, written in weakly decreasing order. Let $W$ denote the one-based weighted sum. Prove that reversing the order of the parts preserves divisibility of the weighted sum by $n$.\n\n$$n\\mid W(y_1,\\ldots,y_k)\\quad\\Longleftrightarrow\\quad n\\mid W(y_k,\\ldots,y_1).$$",
+      "title": "Reversal and the weighted sum of an integer partition"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个整数分拆陈述完整的双向等价，明确位置从一开始的加权规则，也说明了总和为零时的空分拆约定。",
+      "credit": "Gus Wiseman 于 2023 年在 OEIS 条目 A362559 提出了猜想。Trureturing 的 Blueprint 定理及同版 Lean 声明给出两个方向的完整证明。",
+      "motivation": "Wiseman 的数列统计按位置从一开始加权后能被分拆总和整除的分拆。逆序改变每个部分的权重，他的猜想问这项整除性是否仍然成立。",
+      "statement": "设 $y=(y_1,\\ldots,y_k)$ 是 $n$ 的一个整数分拆，各部分按非增顺序排列。用 $W$ 表示位置从一开始编号的加权和。证明将各部分逆序排列后，加权和能否被 $n$ 整除保持不变。\n\n$$n\\mid W(y_1,\\ldots,y_k)\\quad\\Longleftrightarrow\\quad n\\mid W(y_k,\\ldots,y_1).$$",
+      "title": "整数分拆逆序前后的加权和整除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-232551-49BE-PartitionWeightedSumReversal",
+  "review_scope": {
+    "boundary_cases": "For total zero the only partition is the empty list. Its weighted sums are zero in either order, and natural-number divisibility makes the equivalence true.",
+    "correspondence": {
+      "conclusion": "Both the original and reversed weighted sum are tested against divisibility by the same total. The conclusion is an equivalence with both directions present.",
+      "correspondence": "The frozen manuscript and Lean source agree on the list, its total, the weighted sum, the use of the reverse and the exact orientation of each divisibility assertion.",
+      "definitions": "The source specifies one-based weights. The local Lean function adds the head once and increments every weight in its tail by adding the ordinary tail sum.",
+      "hypotheses": "The input is a finite list of weakly decreasing positive natural numbers whose sum equals the chosen natural total. The output list of reversal is used in reversed order.",
+      "reviewer": "site-review-3PbqEsBf_yLh_BME98Qeg4Y7-FLLy2RZPJB79CQcbHk",
+      "scope": "The target covers Wiseman’s complete partition conjecture with the empty partition explicit. The complementary OEIS entry refers to the same divisibility split. The Trureturing theorem supplies a later proof.",
+      "source_statement": "The reversal conjecture in the COMMENTS section of OEIS A362559 asks whether divisibility of the weighted sum by the total holds exactly when it holds after reversal."
+    },
+    "dependencies": "The frozen target imports the Mathlib list pairwise module and defines its own weight, partition predicate and goal. The later Trureturing proof is a separate citation.",
+    "domains": "Totals and parts are natural numbers, and the lists are finite. The input partition requires strictly positive parts and permits repetitions in weakly decreasing order.",
+    "nonvacuity": "Each positive total admits the singleton partition of that total. The source also gives a partition of nine into four, two, two and one.",
+    "preparer": "site-publication-867bcb6a353a58205c5b7e07247fb44233967963",
+    "reviewer": "site-review-3PbqEsBf_yLh_BME98Qeg4Y7-FLLy2RZPJB79CQcbHk",
+    "source_sha256": "2f5929c0b55b7a92213f5a852df7ddb134a1c96bf4c296d23584b0b19914c5b5",
+    "target_digest": "b3aa66e0a8dea7ca26a42c32c9c313291dfa446d5107c65417423be6c2e87061"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gus Wiseman"
+    ],
+    "locator": "OEIS A362559, COMMENTS, the conjecture on reversal. The preceding weighted-sum definition fixes the indexing. / OEIS A362559，COMMENTS 栏的逆序猜想，前面的加权和定义给出编号约定。",
+    "path": "README.md",
+    "prior_credit": "Gus Wiseman posed the conjecture in 2023. The fixed Trureturing formalization proves both implications. / Gus Wiseman 于 2023 年提出猜想。Trureturing 的固定版本给出了双向蕴含的形式化证明。",
+    "revision": "867bcb6a353a58205c5b7e07247fb44233967963",
+    "sha256": "2f5929c0b55b7a92213f5a852df7ddb134a1c96bf4c296d23584b0b19914c5b5"
+  },
+  "source_digest": "2f5929c0b55b7a92213f5a852df7ddb134a1c96bf4c296d23584b0b19914c5b5",
+  "sources": {
+    "README.md": {
+      "sha256": "2f5929c0b55b7a92213f5a852df7ddb134a1c96bf4c296d23584b0b19914c5b5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Pairwise\n\ndef partitionReversalWeightedSum : List Nat → Nat\n  | [] => 0\n  | x :: t => x + partitionReversalWeightedSum t + t.sum\n\ndef IsPartitionForWeightedSumReversal (n : Nat) (y : List Nat) : Prop :=\n  y.Pairwise (· ≥ ·) ∧ (∀ x ∈ y, 0 < x) ∧ y.sum = n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, ∀ y : List Nat, IsPartitionForWeightedSumReversal n y →\n    (n ∣ partitionReversalWeightedSum y ↔ n ∣ partitionReversalWeightedSum y.reverse)\n",
+    "state": "preparing",
+    "target_digest": "b3aa66e0a8dea7ca26a42c32c9c313291dfa446d5107c65417423be6c2e87061"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该猜想指出，按位置加权后能否被分拆总和整除，在各部分的次序反转后保持不变。"
         }
       },
+      "review": {
+        "boundary_cases": "For total zero the only partition is the empty list. Its weighted sums are zero in either order, and natural-number divisibility makes the equivalence true.",
+        "correspondence": {
+          "conclusion": "Both the original and reversed weighted sum are tested against divisibility by the same total. The conclusion is an equivalence with both directions present.",
+          "correspondence": "The frozen manuscript and Lean source agree on the list, its total, the weighted sum, the use of the reverse and the exact orientation of each divisibility assertion.",
+          "definitions": "The source specifies one-based weights. The local Lean function adds the head once and increments every weight in its tail by adding the ordinary tail sum.",
+          "hypotheses": "The input is a finite list of weakly decreasing positive natural numbers whose sum equals the chosen natural total. The output list of reversal is used in reversed order.",
+          "reviewer": "site-review-3PbqEsBf_yLh_BME98Qeg4Y7-FLLy2RZPJB79CQcbHk",
+          "scope": "The target covers Wiseman’s complete partition conjecture with the empty partition explicit. The complementary OEIS entry refers to the same divisibility split. The Trureturing theorem supplies a later proof.",
+          "source_statement": "The reversal conjecture in the COMMENTS section of OEIS A362559 asks whether divisibility of the weighted sum by the total holds exactly when it holds after reversal."
+        },
+        "dependencies": "The frozen target imports the Mathlib list pairwise module and defines its own weight, partition predicate and goal. The later Trureturing proof is a separate citation.",
+        "domains": "Totals and parts are natural numbers, and the lists are finite. The input partition requires strictly positive parts and permits repetitions in weakly decreasing order.",
+        "evidence": {
+          "audit_sha256": "bf5138b876d1dc7a99720f046fc1b72267f50c63732bdc84ce55bfdd9c523413",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a0fa401abf0445986e4f078112b0f911a0f70d1ab5807604f5a68b1d44c414ef"
+        },
+        "nonvacuity": "Each positive total admits the singleton partition of that total. The source also gives a partition of nine into four, two, two and one.",
+        "preparer": "site-publication-867bcb6a353a58205c5b7e07247fb44233967963",
+        "reviewer": "site-review-3PbqEsBf_yLh_BME98Qeg4Y7-FLLy2RZPJB79CQcbHk",
+        "source_sha256": "2f5929c0b55b7a92213f5a852df7ddb134a1c96bf4c296d23584b0b19914c5b5",
+        "target_digest": "b3aa66e0a8dea7ca26a42c32c9c313291dfa446d5107c65417423be6c2e87061"
+      },
       "source": {
         "authors": [
           "Gus Wiseman"
@@ -34,7 +58,7 @@
         "revision": "867bcb6a353a58205c5b7e07247fb44233967963",
         "sha256": "2f5929c0b55b7a92213f5a852df7ddb134a1c96bf4c296d23584b0b19914c5b5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b3aa66e0a8dea7ca26a42c32c9c313291dfa446d5107c65417423be6c2e87061"
     }
   }
